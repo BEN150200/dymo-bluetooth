@@ -22,8 +22,7 @@
 
 from argparse import ArgumentParser, BooleanOptionalAction
 from pathlib import Path
-from typing import Literal, Union, cast
-from typing_extensions import Optional
+from typing import Literal, Optional, Union, cast
 from dymo_bluetooth.bluetooth import discover_printers, create_code_128, create_image
 import sys
 import asyncio

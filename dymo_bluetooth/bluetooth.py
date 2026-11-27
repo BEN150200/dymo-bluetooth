@@ -106,7 +106,10 @@ async def discover_printers(max_timeout: int = 5, ensure_mac: bool = False) -> L
     """
     printers: List[Printer] = []
     waited_total = 0
-    async with BleakScanner(service_uuids = [SERVICE_UUID]) as scanner:
+    # On Linux, scanning with a service UUID filter can crash bluetoothd (seen on
+    # BlueZ 5.87), so scan unfiltered there; printers are matched by name below anyway.
+    service_uuids = None if platform == "linux" else [SERVICE_UUID]
+    async with BleakScanner(service_uuids = service_uuids) as scanner:
         while True:
             # TODO: In some cases, advetisement data may be non-null, containing
             # additional metadata about printer state but it is not implemented yet.
